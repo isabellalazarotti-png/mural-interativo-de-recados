@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mural Interativo de Recados</title>
+    <style>
+       
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #eef2f3;
+            margin: 0;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .instrucoes {
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+     
+        .container-entrada {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            width: 100%;
+            max-width: 500px;
+            box-sizing: border-box;
+            margin-bottom: 30px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 90px;
+            padding: 12px;
+            border: 2px solid #bdc3c7;
+            border-radius: 6px;
+            resize: none;
+            box-sizing: border-box;
+            font-size: 15px;
+            transition: border-color 0.2s;
+        }
+
+        textarea:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 12px;
+            margin-top: 12px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        .mural {
+            width: 100%;
+            max-width: 500px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .recado {
+            background-color: #fffde7; 
+            padding: 18px;
+            border-radius: 6px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border-left: 5px solid #f1c40f;
+            font-size: 15px;
+            color: #2c3e50;
+            line-height: 1.4;
+            word-wrap: break-word;
+            cursor: pointer;
+            user-select: none; 
+            transition: all 0.2s ease; 
+        }
+
+        
+        .recado.selecionado {
+            background-color: #d4edda; 
+            border-left-color: #2ecc71; 
+            box-shadow: 0 4px 10px rgba(46, 204, 113, 0.2); 
+            transform: scale(1.02);
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>📌 Mural Interativo</h1>
+    <p class="instrucoes">Um clique seleciona/destaca o recado. Duplo clique remove-o do mural.</p>
+
+    <div class="container-entrada">
+        <textarea id="textoRecado" placeholder="Escreva seu recado aqui..."></textarea>
+        <button id="btnAdicionar" onclick="adicionarRecado()">Adicionar ao Mural</button>
+    </div>
+
+    <div class="mural" id="muralRecados"></div>
+
+    <script>
+       
+        function adicionarRecado() {
+            const campoTexto = document.getElementById('textoRecado');
+            const texto = campoTexto.value;
+
+            
+            if (texto.trim() === "") {
+                alert("Erro: Não é permitido cadastrar mensagens vazias!"); 
+                campoTexto.value = ""; 
+                return; 
+            }
+
+            const mural = document.getElementById('muralRecados');
+
+            const novoRecado = document.createElement('div');
+            novoRecado.classList.add('recado');
+            novoRecado.textContent = texto;
+
+            
+            
+           
+            novoRecado.addEventListener('click', function() {
+             
+                novoRecado.classList.toggle('selecionado');
+            });
+
+         
+            novoRecado.addEventListener('dblclick', function() {
+              
+                novoRecado.remove();
+            });
+
+            
+            mural.insertBefore(novoRecado, mural.firstChild);
+
+            
+            campoTexto.value = "";
+            campoTexto.focus();
+        }
+    </script>
+
+</body>
+</html>
